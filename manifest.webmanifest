@@ -1,0 +1,10 @@
+{
+  "name": "Español Pro 西班牙文學習",
+  "short_name": "Español Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#243c36",
+  "lang": "zh-Hant",
+  "description": "A2 到 B1 西班牙文每日學習系統"
+}

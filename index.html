@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#243c36">
+<title>Español Pro｜西班牙文學習</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#243c36;--muted:#68756f;--paper:#f6f4ee;--card:#fffefa;--line:#e6e2d8;--accent:#648b78;--soft:#e9eee9;--gold:#c7a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#27332e;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:11px;letter-spacing:2px;color:#d8d1bc;font-weight:700}
+header h1{font-size:27px;margin:7px 0 3px;letter-spacing:.3px}header p{margin:0;color:#e3e8e3;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 92px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+.stat,.panel,.tile,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.stat b{display:block;font-size:21px;color:var(--ink)}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:17px;margin:22px 2px 10px;color:var(--ink)}h3{font-size:15px;margin:0 0 7px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{min-height:105px;text-align:left;color:inherit;cursor:pointer}
+.tile .ico{font-size:22px}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted);font-size:11px}
+button{border:0;border-radius:12px;background:var(--ink);color:white;padding:11px 14px;font-size:14px;font-weight:650;cursor:pointer}
+button.secondary{background:var(--soft);color:var(--ink)}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:var(--muted);font-size:11px;padding:5px 7px;min-width:58px}nav button.active{color:var(--ink);background:var(--soft)}
+.view{display:none}.view.active{display:block}
+.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--soft);font-size:11px;color:var(--ink);font-weight:700}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}.bar{height:8px;background:#e8e8e0;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
+.lesson{margin-bottom:10px}.lesson p{font-size:13px;line-height:1.65;margin:7px 0}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;font:inherit;color:#27332e}
+textarea{min-height:85px;resize:vertical}
+.option{display:block;width:100%;text-align:left;margin:7px 0;background:#f3f4ef;color:#28352e;border:1px solid var(--line);font-weight:500}
+.option.selected{border:2px solid var(--accent);background:#edf3ee}
+.feedback{padding:10px;border-radius:10px;background:var(--soft);font-size:13px;line-height:1.6;margin-top:9px}
+.word{font-size:23px;color:var(--ink);font-weight:750;margin:8px 0}
+.hidden{display:none!important}.score{font-size:26px;font-weight:800;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:22px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">SPANISH LEARNING SYSTEM</div><h1>Español Pro</h1><p>每天 30 分鐘，從 A2 穩步邁向 B1</p></header>
+<div class="wrap">
+<section id="home" class="view active">
+ <div class="stats">
+  <div class="stat"><b id="streak">0</b><span>連續學習天數</span></div>
+  <div class="stat"><b id="minutes">0</b><span>累積學習分鐘</span></div>
+  <div class="stat"><b id="accuracy">—</b><span>測驗正確率</span></div>
+ </div>
+ <h2>今日學習計畫 <span class="pill">30 分鐘</span></h2>
+ <div class="panel stack">
+  <div class="row"><b>每日任務完成度</b><b id="dailyPct">0%</b></div><div class="bar"><i id="dailyBar" style="width:0%"></i></div>
+  <div class="muted">完成單字、文法、聽力、口說及寫作，逐步建立穩定能力。</div>
+  <button onclick="startDaily()">開始今日課程</button>
+ </div>
+ <h2>學習功能</h2>
+ <div class="grid">
+  <button class="tile" onclick="show('grammar')"><span class="ico">📘</span><b>文法課程</b><small>動詞、時態、句型</small></button>
+  <button class="tile" onclick="show('vocab')"><span class="ico">🗂️</span><b>單字記憶</b><small>單字卡與主動回想</small></button>
+  <button class="tile" onclick="show('listen')"><span class="ico">🎧</span><b>聽力與發音</b><small>播放、辨識與跟讀</small></button>
+  <button class="tile" onclick="show('speak')"><span class="ico">🎙️</span><b>口說練習</b><small>錄音辨識與情境回答</small></button>
+  <button class="tile" onclick="show('write')"><span class="ico">✍️</span><b>寫作訓練</b><small>翻譯、造句與自我檢查</small></button>
+  <button class="tile" onclick="show('progress')"><span class="ico">📈</span><b>成績與錯題</b><small>學習紀錄及複習</small></button>
+ </div>
+ <h2>本週學習路線</h2><div id="weekPlan" class="stack"></div>
+</section>
+
+<section id="grammar" class="view">
+ <h2>文法課程</h2><p class="muted">從 A2 核心文法開始，逐步銜接 B1。每個單元先理解，再做題與造句。</p>
+ <div id="grammarList"></div>
+ <div class="panel" id="grammarDetail"><span class="pill">第 1 課</span><h3 style="margin-top:10px">Ser 與 Estar：身分、特徵、狀態與位置</h3><p>Ser 用於身分、職業、特徵；Estar 常用於狀態、位置。</p><p><b>Soy profesora.</b> 我是老師。<br><b>Estoy cansada.</b> 我現在很累。<br><b>Estamos en casa.</b> 我們在家。</p><p class="muted">注意：不能只用「永久／暫時」判斷，應記住常見語意與搭配。</p><button onclick="show('quiz')">練習本課</button></div>
+</section>
+
+<section id="quiz" class="view">
+ <h2>文法小測驗</h2><div class="panel"><div class="row"><span class="pill">A2 核心診斷</span><span id="qCount" class="muted">第 1 / 5 題</span></div><h3 id="question" style="margin-top:14px"></h3><div id="options"></div><div id="qFeedback" class="feedback hidden"></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="nextQuestion()" id="nextQ" disabled>下一題</button><button onclick="finishQuiz()" id="finishQ" class="hidden">完成測驗</button></div></div></section>
+
+<section id="vocab" class="view">
+ <h2>單字記憶卡</h2><p class="muted">先看西班牙文，試著回想中文，再翻面確認。答錯的單字會進入複習清單。</p>
+ <div class="panel" style="text-align:center;padding:25px 16px"><span class="pill" id="wordIndex">單字 1 / 10</span><div class="word" id="wordFront">cansado/a</div><div id="wordBack" class="hidden"><h3 id="wordMeaning">疲倦的</h3><p id="wordExample" class="muted">Estoy cansada hoy.</p></div><button class="secondary" id="flipWord" onclick="flipWord()">顯示中文</button><div class="row" style="margin-top:17px"><button class="ghost" onclick="rateWord(false)">還不熟</button><button onclick="rateWord(true)">我記住了</button></div></div>
+ <h2>需要複習</h2><div id="reviewWords" class="panel muted">尚無待複習單字。</div>
+</section>
+
+<section id="listen" class="view">
+ <h2>聽力與發音</h2><div class="panel stack"><span class="pill">西班牙語語音</span><h3>聽音辨意與跟讀</h3><p id="listenText" style="font-size:19px;font-weight:700;color:var(--ink)">¿Cómo estuvo tu fin de semana?</p><p class="muted">你的週末過得如何？</p><div class="row"><button onclick="speakText(document.getElementById('listenText').textContent)">🔊 播放西文</button><button class="secondary" onclick="toggleListenHint()">顯示提示</button></div><p id="listenHint" class="feedback hidden">留意 estuvo：是 estar 的簡單過去式，常用來詢問已結束的週末狀況。</p><button class="ghost" onclick="newListening()">換一題聽力</button></div><p class="muted">語音播放使用裝置支援的西班牙文語音；實際音色依手機及瀏覽器而異。</p></section>
+
+<section id="speak" class="view">
+ <h2>口說練習</h2><div class="panel stack"><span class="pill">情境對話</span><h3>請用西班牙文回答</h3><p id="speakPrompt" style="font-size:18px;font-weight:700">Preséntate y habla de tu trabajo.</p><p class="muted">請自我介紹，並談談你的工作。</p><button class="secondary" onclick="speakText(document.getElementById('speakPrompt').textContent)">🔊 聽題目</button><button id="recordBtn" onclick="startRecognition()">🎙️ 開始語音回答</button><textarea id="speechResult" placeholder="語音辨識結果會出現在這裡；也可以自行輸入回答。"></textarea><div class="muted" id="speechStatus">可使用語音辨識轉成文字，也可錄下自己的聲音並立即回放。麥克風需授權。</div>
+ <div class="row"><button class="secondary" onclick="recordAudio()">● 錄製聲音</button><button class="ghost" onclick="stopAudio()" id="stopAudioBtn" disabled>停止錄音</button><button class="ghost" onclick="playAudio()" id="playAudioBtn" disabled>▶ 回放錄音</button></div>
+ <button onclick="saveSpeaking()">儲存本次練習</button><button class="ghost" onclick="newPrompt()">換一個情境</button></div></section>
+
+<section id="write" class="view">
+ <h2>寫作與句型</h2><div class="panel stack"><span class="pill">今日寫作</span><h3>請翻譯成西班牙文</h3><p>「昨天我和朋友去了餐廳，因為我們想吃西班牙料理。」</p><textarea id="writingAnswer" placeholder="Escribe aquí tu respuesta..."></textarea><button onclick="checkWriting()">檢查與提示</button><div id="writingFeedback" class="feedback hidden"></div><button class="secondary" onclick="saveWriting()">儲存寫作紀錄</button></div><p class="muted">此原型提供關鍵詞與自我檢查提示；完整 AI 自由寫作批改需連接語言模型服務。</p></section>
+
+<section id="progress" class="view">
+ <h2>學習成績與進度</h2><div class="stats"><div class="stat"><b id="pLessons">0</b><span>完成任務</span></div><div class="stat"><b id="pQuiz">0</b><span>測驗次數</span></div><div class="stat"><b id="pWords">0</b><span>熟悉單字</span></div></div>
+ <h2>能力紀錄</h2><div class="panel stack" id="skillStats"></div><h2>錯題本</h2><div id="mistakes" class="panel muted">目前沒有錯題。</div><h2>資料管理</h2><div class="panel stack"><p class="muted">學習資料目前保存在這台裝置的瀏覽器中。清除瀏覽器資料可能會刪除紀錄。</p><button class="secondary" onclick="exportData()">匯出學習紀錄 JSON</button><button class="ghost" onclick="resetData()">重設本機紀錄</button></div></section>
+<footer>Español Pro · A2 → B1 · Prototype 1.0</footer>
+</div>
+<nav>
+<button class="active" data-page="home" onclick="show('home')">⌂<br>首頁</button>
+<button data-page="grammar" onclick="show('grammar')">▤<br>課程</button>
+<button data-page="vocab" onclick="show('vocab')">◇<br>單字</button>
+<button data-page="speak" onclick="show('speak')">◉<br>口說</button>
+<button data-page="progress" onclick="show('progress')">▥<br>進度</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const defaultData={minutes:0,days:{},quizRuns:0,quizCorrect:0,quizTotal:0,lessons:0,knownWords:[],reviewWords:[],mistakes:[],speaking:[],writing:[],tasks:{}};
+let data={...defaultData,...JSON.parse(localStorage.getItem('esProData')||'{}')};
+function save(){localStorage.setItem('esProData',JSON.stringify(data));renderStats()}
+function today(){return new Date().toISOString().slice(0,10)}
+function markTask(k){data.tasks[today()]??=[];if(!data.tasks[today()].includes(k))data.tasks[today()].push(k);data.minutes+=5;save()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')renderProgress();if(id==='home')renderStats();window.scrollTo(0,0)}
+function renderStats(){let days=Object.keys(data.days||{}).sort();let streak=0;let d=new Date();while(data.days[d.toISOString().slice(0,10)]){streak++;d.setDate(d.getDate()-1)}$('streak').textContent=streak;$('minutes').textContent=data.minutes;$('accuracy').textContent=data.quizTotal?Math.round(data.quizCorrect/data.quizTotal*100)+'%':'—';let done=(data.tasks[today()]||[]).length;$('dailyPct').textContent=Math.round(done/5*100)+'%';$('dailyBar').style.width=(done/5*100)+'%';$('weekPlan').innerHTML=['單字複習 · 5 分鐘','文法學習 · 10 分鐘','聽力理解 · 5 分鐘','口說練習 · 5 分鐘','寫作造句 · 5 分鐘'].map((x,i)=>`<div class="row panel"><span>${x}</span><span>${done>i?'✓':'○'}</span></div>`).join('')}
+function startDaily(){show('vocab')}
+const grammar=[['Ser / Estar','身分、特徵、狀態、位置','A2'],['現在式動詞變化','規則與常見不規則動詞','A2'],['直接與間接受詞','lo、la、le、se 的位置','A2'],['簡單過去式','Pretérito indefinido','A2–B1'],['未完成過去式','Imperfecto 與背景描述','B1'],['過去時態對比','Indefinido vs. Imperfecto','B1'],['未來式與條件式','Futuro、Condicional','B1'],['關係子句與連接詞','que、cuando、aunque、por eso','B1'],['虛擬語氣入門','Quiero que、espero que','B1']];
+$('grammarList').innerHTML=grammar.map((g,i)=>`<div class="lesson row"><div><b>${i+1}. ${g[0]}</b><div class="muted">${g[1]}</div></div><span class="pill">${g[2]}</span></div>`).join('');
+const qs=[
+{q:'Yo ___ muy cansada hoy.',a:['soy','estoy','eres','somos'],c:1,e:'Estoy 描述目前的身體狀態。',tag:'Ser/Estar'},
+{q:'Mi hermana ___ médica.',a:['está','estoy','es','son'],c:2,e:'職業與身分通常使用 ser。',tag:'Ser/Estar'},
+{q:'Nosotros ___ en casa.',a:['somos','estamos','son','está'],c:1,e:'表示所在位置使用 estar。',tag:'Ser/Estar'},
+{q:'Ayer yo ___ al mercado.',a:['voy','iba','fui','iré'],c:2,e:'Ayer 指明已完成的過去事件，常用 fui。',tag:'過去式'},
+{q:'Cuando era niña, ___ mucho.',a:['viajé','viajaba','viajaré','viajo'],c:1,e:'描述過去習慣或背景，使用未完成過去式 viajaba。',tag:'未完成過去式'}
+];let qi=0,chosen=null,correct=0;
+function loadQ(){let q=qs[qi];$('qCount').textContent=`第 ${qi+1} / ${qs.length} 題`;$('question').textContent=q.q;$('options').innerHTML=q.a.map((a,i)=>`<button class="option" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');$('qFeedback').classList.add('hidden');$('nextQ').disabled=true;$('finishQ').classList.toggle('hidden',qi!==qs.length-1);chosen=null}
+function choose(i){if(chosen!==null)return;chosen=i;let q=qs[qi],ok=i===q.c;if(ok)correct++;else data.mistakes.push({q:q.q,answer:q.a[q.c],chosen:q.a[i],explain:q.e,date:today()});$('options').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('selected')});$('qFeedback').textContent=(ok?'答對了！':'再複習一下。')+q.e;$('qFeedback').classList.remove('hidden');$('nextQ').disabled=false}
+function nextQuestion(){if(qi<qs.length-1){qi++;loadQ()}else finishQuiz()}
+function finishQuiz(){data.quizRuns++;data.quizCorrect+=correct;data.quizTotal+=qs.length;save();$('question').textContent=`本次答對 ${correct} / ${qs.length} 題`; $('options').innerHTML='<p class="muted">測驗已記錄。可到「成績與錯題」查看需要加強的項目。</p>';$('qFeedback').classList.add('hidden');$('nextQ').classList.add('hidden');$('finishQ').classList.add('hidden')}
+loadQ();
+const words=[['cansado/a','疲倦的','Estoy cansada hoy.'],['ocupado/a','忙碌的','Estoy ocupada esta mañana.'],['preocupado/a','擔心的','Estoy preocupada por el examen.'],['aprovechar','善用、把握','Quiero aprovechar el tiempo.'],['lograr','達成、成功做到','Puedes lograr tu objetivo.'],['aunque','雖然、即使','Aunque estoy cansada, estudio.'],['todavía','仍然、還','Todavía no he terminado.'],['soler','通常、習慣於','Suelo caminar por la tarde.'],['quedar','約定／剩下／合身','¿A qué hora quedamos?'],['mejorar','改善、進步','Quiero mejorar mi español.']];
+let wi=0,flipped=false;
+function renderWord(){$('wordIndex').textContent=`單字 ${wi+1} / ${words.length}`;$('wordFront').textContent=words[wi][0];$('wordMeaning').textContent=words[wi][1];$('wordExample').textContent=words[wi][2];$('wordBack').classList.toggle('hidden',!flipped);$('flipWord').textContent=flipped?'隱藏中文':'顯示中文'}
+function flipWord(){flipped=!flipped;renderWord()}
+function rateWord(known){let w=words[wi][0];if(known){if(!data.knownWords.includes(w))data.knownWords.push(w);data.reviewWords=data.reviewWords.filter(x=>x!==w)}else if(!data.reviewWords.includes(w))data.reviewWords.push(w);wi=(wi+1)%words.length;flipped=false;save();renderWord();$('reviewWords').textContent=data.reviewWords.length?data.reviewWords.join('、'):'尚無待複習單字。';if(wi===0)markTask('vocab')}
+renderWord();
+const listens=[['¿Cómo estuvo tu fin de semana?','你的週末過得如何？','estuvo 是 estar 的簡單過去式。'],['¿Podrías hablar un poco más despacio?','你可以說慢一點嗎？','podrías 是禮貌請求常用的條件式。'],['Llevo dos años estudiando español.','我學西班牙文已經兩年了。','llevar + 時間 + gerundio 表示持續多久。']];
+let li=0;function newListening(){li=(li+1)%listens.length;$('listenText').textContent=listens[li][0];$('listenText').nextElementSibling.textContent=listens[li][1];$('listenHint').textContent=listens[li][2];markTask('listen')}
+function toggleListenHint(){$('listenHint').classList.toggle('hidden')}
+function speakText(t){if(!('speechSynthesis'in window)){alert('此瀏覽器不支援語音播放。');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.88;speechSynthesis.speak(u)}
+const prompts=[['Preséntate y habla de tu trabajo.','請自我介紹，並談談你的工作。'],['¿Qué hiciste el fin de semana pasado?','你上個週末做了什麼？'],['Describe un viaje que te gustaría hacer.','描述一次你想去的旅行。']];
+let pi=0;function newPrompt(){pi=(pi+1)%prompts.length;$('speakPrompt').textContent=prompts[pi][0];$('speakPrompt').nextElementSibling.textContent=prompts[pi][1];$('speechResult').value=''}
+function startRecognition(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('speechStatus').textContent='目前瀏覽器不支援語音辨識。請使用支援 Web Speech API 的瀏覽器，或直接輸入文字。';return}let r=new SR();r.lang='es-ES';r.interimResults=true;r.onresult=e=>{$('speechResult').value=Array.from(e.results).map(x=>x[0].transcript).join(' ')};r.onerror=e=>$('speechStatus').textContent='語音辨識狀態：'+e.error;r.onend=()=>$('speechStatus').textContent='辨識結束。請檢查文字並儲存。';$('speechStatus').textContent='正在聆聽，請開始說西班牙文…';r.start()}
+let mediaRecorder=null,audioChunks=[],lastAudioUrl=null;
+async function recordAudio(){try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};mediaRecorder.onstop=()=>{if(lastAudioUrl)URL.revokeObjectURL(lastAudioUrl);lastAudioUrl=URL.createObjectURL(new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'}));$('playAudioBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());$('speechStatus').textContent='錄音完成，可回放；錄音目前只暫存在本次頁面，離開頁面後不保留。'};mediaRecorder.start();$('stopAudioBtn').disabled=false;$('speechStatus').textContent='正在錄音…';}catch(e){$('speechStatus').textContent='無法啟動錄音：請確認使用 HTTPS 網址並允許麥克風權限。'}}
+function stopAudio(){if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();$('stopAudioBtn').disabled=true}}
+function playAudio(){if(lastAudioUrl){const a=new Audio(lastAudioUrl);a.play()}}
+function saveSpeaking(){let t=$('speechResult').value.trim();if(!t){alert('請先錄音或輸入回答。');return}data.speaking.push({prompt:$('speakPrompt').textContent,text:t,date:today()});markTask('speak');alert('口說練習已儲存。')}
+function checkWriting(){let t=$('writingAnswer').value.trim();if(!t){alert('請先輸入你的翻譯。');return}let hints=['Ayer（昨天）','fui（我去了）','con mis amigos（和朋友）','a un restaurante（去餐廳）','porque（因為）','queríamos（我們想要）','comer comida española（吃西班牙料理）'];$('writingFeedback').innerHTML='自我檢查提示：<br>'+hints.map(x=>'• '+x).join('<br>')+'<br><br>參考句：Ayer fui a un restaurante con mis amigos porque queríamos comer comida española.';$('writingFeedback').classList.remove('hidden')}
+function saveWriting(){let t=$('writingAnswer').value.trim();if(!t){alert('請先輸入內容。');return}data.writing.push({text:t,date:today()});markTask('write');alert('寫作已儲存。')}
+function renderProgress(){$('pLessons').textContent=data.lessons+Object.values(data.tasks).reduce((s,x)=>s+x.length,0);$('pQuiz').textContent=data.quizRuns;$('pWords').textContent=data.knownWords.length;let skills=[['文法與測驗',data.quizTotal?Math.round(data.quizCorrect/data.quizTotal*100):0],['單字熟悉度',Math.round(data.knownWords.length/words.length*100)],['聽力',data.tasks[today()]?.includes('listen')?100:0],['口說',data.speaking.length?100:0],['寫作',data.writing.length?100:0]];$('skillStats').innerHTML=skills.map(s=>`<div><div class="row"><b>${s[0]}</b><span>${s[1]}%</span></div><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join('');$('mistakes').innerHTML=data.mistakes.length?data.mistakes.slice(-12).reverse().map(m=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${m.q}</b><div class="muted">正確答案：${m.answer}｜你的答案：${m.chosen}<br>${m.explain}</div></div>`).join(''):'目前沒有錯題。'}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='espanol-pro-learning-record.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('確定要清除這台裝置上的學習紀錄？此操作無法復原。')){data={...defaultData};save();renderProgress()}}
+renderStats();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
